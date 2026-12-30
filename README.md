@@ -2,6 +2,8 @@
 
 A parallel-interface HD44780 LCD controller implemented on a Cyclone IV FPGA, using a 5-state Finite State Machine (FSM) to drive initialization sequences and write switch-selectable text messages, all described in Verilog.
 
+![The LCD changes its message as the switches move](img/demo.gif)
+
 ## Overview
 
 Standard 16x2 character LCDs (HD44780-compatible) require a specific parallel interface protocol with precise timing for initialization and data write operations. This project implements a complete LCD controller on an Altera Cyclone IV FPGA, handling:
@@ -75,7 +77,22 @@ The system successfully:
 - Switches between 4 different message sets using a 2-bit hardware switch
 - Maintains stable display output without flicker or timing violations
 
-A demonstration video and screenshots of the working display are included in the repository.
+Full video: [working display](img/video.mp4).
+
+## Files
+
+| Folder | What it holds |
+|---|---|
+| `code` | The version on the board, with four messages chosen by switches |
+| `src` | An earlier version that loads its text from `data.txt` |
+| `test` | Testbench for the `src` version |
+
+To simulate, run this from the root of the repository:
+
+```bash
+iverilog -g2012 -o lcd.vvp test/lcd1602_TB.v
+vvp lcd.vvp
+```
 
 ## Key Learnings
 
